@@ -1,4 +1,6 @@
-# Welcome to the KEITHSDR wiki!
+# Welcome to the KEITHSDR wiki on GitHub!
+
+Be sure to see the Groups.io Wiki and forum messages for the full meal deal.
 
 See details on specific Build Notes on the other pages as well as the individual README page for each.
 
