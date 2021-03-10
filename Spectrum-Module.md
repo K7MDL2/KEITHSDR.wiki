@@ -2,5 +2,9 @@ The spectrum portion of the code was written to be included into most any Arduin
 
 On a Teensy 4.1 at 204KHz sample rate, a 1024FFT on both I and Q yields 1024 bins, mapped 1 bin per pixel, CPU is < 9% average and < 28% peak.
 
+At 102.4Khz sample rate with a 2048IQ FFT, giving us 2048 bins, presenting the center 800 on screen with 1:1 bin/pixel mapping we are seeing 24% max and 4% average CPU.  This is a 3/10/2021 screen shot at this rate with FT-8 in center and CW signals to the left 12-18KHz down band.
+
+![UI Screenshot 3-10-2021](https://github.com/K7MDL2/KEITHSDR/blob/main/SDR_RA8875/Pictures/3-10-2021%20ScreenShot.jpg)
+
 Looking at the RA8876Lite library is should be possible with small modification to use it.  Looks like the BTE_Move command we are using, which is collection of BTE src, dest and execute commands, is replaces but putBox and getBox.  The writeRect() is the same laying down an array of colors over a specified width. 
 
