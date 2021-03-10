@@ -15,6 +15,7 @@ Here is a list of the required libraries and where to find them current as of th
 #include <ili9488_t3_font_ArialBold.h>  // https://github.com/PaulStoffregen/ILI9341_t3
 
 #include <RA8875.h>           // internal Teensy library with ft5206 cap touch enabled in user_setting.h
+Note: a small mod is made to comment out the tft.print(val); and tft.print(" "); statements for the ringMeter() function.
 
 #include <si5351mcu.h>        // Github https://github.com/pavelmc/Si5351mcu
 
