@@ -1,28 +1,56 @@
+Updated March 30, 2021
+
 While each build's list of required libraries will vary over time, most are constant.  
 
 Here is a list of the required libraries and where to find them current as of the SDR_8875 build on Mar 8, 2021.  Some of these come with the TeensyDuino install so are already present in the hardware/teensy library folder
 
-#include <SPI.h>              // included with Arduino
+#include <Arduino.h>            // included with Arduino
 
-#include <Wire.h>             // included with Arduino
+#include <avr/pgmspace.h>       // Included with Arduino/TeensyDuino for decoration FLASHMEM, PROGMEM, etc.
 
-#include <WireIMXRT.h>        // gets installed with wire.h
+#include <T4_PowerButton.h>     // https://github.com/FrankBoesing/T4_PowerButton for the FlexInfo() and Hardfault reporting tools
 
-#include <WireKinetis.h>      // included with Arduino
+#include <SPI.h>                // included with Arduino
+
+#include <Wire.h>               // included with Arduino
+
+#include <WireIMXRT.h>          // gets installed with wire.h
+
+#include <WireKinetis.h>        // included with Arduino
+
+#define  ENCODER_OPTIMIZE_INTERRUPTS  // leave this one here.  Not normally user changed
+
+#include <Encoder.h>            // Internal Teensy library and at C:\Program Files (x86)\Arduino\hardware\teensy\avr\libraries
+
+#include <Metro.h>              // GitHub https://github.com/nusolar/Metro
+
+#include <Audio.h>              // Included with Teensy and at GitHub https://github.com/PaulStoffregen/Audio
+
+#include <OpenAudio_ArduinoLibrary.h> // F32 library located on GitHub. https://github.com/chipaudette/OpenAudio_ArduinoLibrary
+
+#include <InternalTemperature.h>// V2.1.0 @ Github https://github.com/LAtimes2/InternalTemperature
+
+#include <TimeLib.h>            // TODO  - list where to find this
 
 #include <ili9488_t3_font_Arial.h>      // https://github.com/PaulStoffregen/ILI9341_t3
 
 #include <ili9488_t3_font_ArialBold.h>  // https://github.com/PaulStoffregen/ILI9341_t3
 
 #include <RA8875.h>           // internal Teensy library with ft5206 cap touch enabled in user_setting.h
+
+#include <RA8876_t3.h>           // Github
 Note: a small mod is made to comment out the tft.print(val); and tft.print(" "); statements for the ringMeter() function.
 
 #include <si5351mcu.h>        // Github https://github.com/pavelmc/Si5351mcu
 
-#include <Encoder.h>          // Internal Teensy library and at C:\Program Files (x86)\Arduino\hardware\teensy\avr\libraries
+#include <si5351.h>            // Using this etherkits library because it supports the B and C version PLLs with external ref clock
 
-#include <Metro.h>            // GitHub https://github.com/nusolar/Metro
+#include <NativeEthernet.h>   // Included with Teensy 
 
-#include <Audio.h>            // Included with Teensy and at GitHub https://github.com/PaulStoffregen/Audio
+#include <NativeEthernetUdp.h>// Included with Teensy 
 
-#include <OpenAudio_ArduinoLibrary.h> // F32 library located on GitHub. https://github.com/chipaudette/OpenAudio_ArduinoLibrary
+#include <SVN1AFN_BandpassFilters.h> // Modified and redistributed in this build source folder
+
+#include <i2cEncoderLibV2.h>              // GitHub https://github.com/Fattoresaimon/ArduinoDuPPaLib
+                                            // Hardware verson 2.1, Arduino library version 1.40.
+#include <LiquidCrystal_I2C.h> // For 2x16 LCD text display, I2C connected.  common library likely already installed.
