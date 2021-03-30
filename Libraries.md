@@ -43,7 +43,7 @@ Note: a small mod is made to comment out the tft.print(val); and tft.print(" ");
 
 #include <si5351mcu.h>        // Github https://github.com/pavelmc/Si5351mcu
 
-#include <si5351.h>            // Using this etherkits library because it supports the B and C version PLLs with external ref clock
+#include <si5351.h>            // Using this etherkits library because it supports the B and C version PLLs with external ref clock https://github.com/etherkit/Si5351Arduino
 
 #include <NativeEthernet.h>   // Included with Teensy 
 
