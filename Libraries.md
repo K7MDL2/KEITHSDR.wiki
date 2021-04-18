@@ -38,7 +38,7 @@ Here is a list of the required libraries and where to find them current as of th
 
 #include <RA8875.h>           // internal Teensy library with ft5206 cap touch enabled in user_setting.h
 
-#include <RA8876_t3.h>           // Github
+#include <RA8876_t3.h>           // Github https://github.com/wwatson4506/Ra8876LiteTeensy
 Note: a small mod is made to comment out the tft.print(val); and tft.print(" "); statements for the ringMeter() function.
 
 #include <si5351mcu.h>        // Github https://github.com/pavelmc/Si5351mcu
@@ -50,6 +50,9 @@ Note: a small mod is made to comment out the tft.print(val); and tft.print(" ");
 #include <NativeEthernetUdp.h>// Included with Teensy 
 
 #include <SVN1AFN_BandpassFilters.h> // Modified and redistributed in this build source folder
+
+The BandpassFilter library uses this MCP23017 I2C port expander library
+https://github.com/adafruit/Adafruit-MCP23017-Arduino-Library
 
 #include <i2cEncoderLibV2.h>              // GitHub https://github.com/Fattoresaimon/ArduinoDuPPaLib
                                             // Hardware verson 2.1, Arduino library version 1.40.
