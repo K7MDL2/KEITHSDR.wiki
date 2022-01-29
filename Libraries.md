@@ -8,7 +8,8 @@ Here is a list of the required libraries and where to find them current as of th
 
 #include <avr/pgmspace.h>       // Included with Arduino/TeensyDuino for decoration FLASHMEM, PROGMEM, etc.
 
-#include <T4_PowerButton.h>     // https://github.com/FrankBoesing/T4_PowerButton for the FlexInfo() and Hardfault reporting tools
+// T4_Powerbutton is obsoleted with Arduino IDE 1.8.19 with TeesnyDuino 1.56.  Code updated Jan 2022.  Was used for IDE 1.8.13 in early 2021.
+//#include <T4_PowerButton.h>     // https://github.com/FrankBoesing/T4_PowerButton for the FlexInfo() and Hardfault reporting tools
 
 #include <SPI.h>                // included with Arduino
 
@@ -47,12 +48,17 @@ Here is a list of the required libraries and where to find them current as of th
 
 ```//#define USE_RA8875_TOUCH//resistive touch screen```
 ```#define USE_FT5206_TOUCH//capacitive touch screen```
-
+Like the RA8876 we use internal backlight, no external backlight wire required.
 
 #include <RA8876_t3.h>           // Github https://github.com/wwatson4506/Ra8876LiteTeensy
-Note: a small mod is made to comment out the tft.print(val); and tft.print(" "); statements for the ringMeter() function.
+Old Note (Not likely needed anymore): a small mod is made to comment out the tft.print(val); and tft.print(" "); statements for the ringMeter() function.
+This uses the external FT5206 touch library unlike the RA8875 where we use the built in driver.  Like the RA8875 we use internal backlight, no external backlight wire required.
+
+** In RadioConfig.h and Spectrum_RA887x.h set #define USE_RA8875 to use RA8875 displays, comment it out for RA8876 displays
+
 
 #include <si5351mcu.h>        // Github https://github.com/pavelmc/Si5351mcu
+One of 2 libraries uses depending on PLL board.
 
 #include <si5351.h>            // Using this etherkits library because it supports the B and C version PLLs with external ref clock https://github.com/etherkit/Si5351Arduino
 
@@ -61,10 +67,14 @@ Note: a small mod is made to comment out the tft.print(val); and tft.print(" ");
 #include <NativeEthernetUdp.h>// Included with Teensy 
 
 #include <SVN1AFN_BandpassFilters.h> // Modified and redistributed in this build source folder
-
 The BandpassFilter library uses this MCP23017 I2C port expander library
 https://github.com/adafruit/Adafruit-MCP23017-Arduino-Library
 
 #include <i2cEncoderLibV2.h>              // GitHub https://github.com/Fattoresaimon/ArduinoDuPPaLib
                                             // Hardware verson 2.1, Arduino library version 1.40.
 #include <LiquidCrystal_I2C.h> // For 2x16 LCD text display, I2C connected.  common library likely already installed.
+
+#include "Spectrum_RA887x.h"   // custom spectrum library by K7MDL.  Distributed with the SDR_RA8875 files on GitHub.  
+Place this library in your Arduino libraries folder.  Usually located in C:/users/<your username>/Documents/Arduino/libraries/
+
+#include "AudioFilterConvolution_F32.h" // distributed with SDR program files
