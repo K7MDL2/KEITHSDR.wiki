@@ -38,6 +38,17 @@ Here is a list of the required libraries and where to find them current as of th
 
 #include <RA8875.h>           // internal Teensy library with ft5206 cap touch enabled in user_setting.h
 
+```/* [CHOOSE YOUR TOUCH SCREEN TYPE] +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++```
+```This library supports the RA8875 internal resistive touch screen driver or a FT5206```
+```based capacitive touch screen driver. Below, you have to choose one of them.```
+```The Resistive Touch screen it's drived directly by RA8875.```
+```The Capacitive Touch Screen use a I2C chip called FT5206 (hardwired to address 0x38).```
+```Please choose at list one (NOT both), if you comment both it's the same as _AVOID_TOUCHSCREEN*/```
+
+```//#define USE_RA8875_TOUCH//resistive touch screen```
+```#define USE_FT5206_TOUCH//capacitive touch screen```
+
+
 #include <RA8876_t3.h>           // Github https://github.com/wwatson4506/Ra8876LiteTeensy
 Note: a small mod is made to comment out the tft.print(val); and tft.print(" "); statements for the ringMeter() function.
 
