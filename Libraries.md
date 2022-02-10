@@ -1,4 +1,4 @@
-Updated March 30, 2021
+Updated Feb 2022
 
 While each build's list of required libraries will vary over time, most are constant.  
 
@@ -37,12 +37,14 @@ Here is a list of the required libraries and where to find them current as of th
 
 #include <ili9488_t3_font_ArialBold.h>  // https://github.com/PaulStoffregen/ILI9341_t3
 
+*** NOTE *** For each RA887x library below, if you get dupe GLCDFONT compile errors, you can rename the glcdfonts.c file in the library's \src folder to "hide" the file. That resolves the compile problem. Not sure what causes it yet.
+
 #include <RA8875.h>           // internal Teensy library with ft5206 cap touch enabled in user_setting.h
 
 ```/* [CHOOSE YOUR TOUCH SCREEN TYPE] +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++```
 ```This library supports the RA8875 internal resistive touch screen driver or a FT5206```
 ```based capacitive touch screen driver. Below, you have to choose one of them.```
-```The Resistive Touch screen it's drived directly by RA8875.```
+```The Resistive Touch screen it's driven directly by RA8875.```
 ```The Capacitive Touch Screen use a I2C chip called FT5206 (hardwired to address 0x38).```
 ```Please choose at list one (NOT both), if you comment both it's the same as _AVOID_TOUCHSCREEN*/```
 
@@ -53,9 +55,9 @@ Like the RA8876 we use internal backlight, no external backlight wire required.
 #include <RA8876_t3.h>           // Github https://github.com/wwatson4506/Ra8876LiteTeensy
 Old Note (Not likely needed anymore): a small mod is made to comment out the tft.print(val); and tft.print(" "); statements for the ringMeter() function.
 This uses the external FT5206 touch library unlike the RA8875 where we use the built in driver.  Like the RA8875 we use internal backlight, no external backlight wire required.
+Note that several RA8875 library functions do not exist in the RA8876 lib so I recreated them in the main code (typically display.cpp). The #ifdef USE_RA8875 will enable them appropriately.
 
 ** In RadioConfig.h and Spectrum_RA887x.h set #define USE_RA8875 to use RA8875 displays, comment it out for RA8876 displays
-
 
 #include <si5351mcu.h>        // Github https://github.com/pavelmc/Si5351mcu
 One of 2 libraries uses depending on PLL board.
@@ -63,6 +65,7 @@ One of 2 libraries uses depending on PLL board.
 #include <si5351.h>            // Using this etherkits library because it supports the B and C version PLLs with external ref clock https://github.com/etherkit/Si5351Arduino
 
 #include <NativeEthernet.h>   // Included with Teensy 
+At the end of SDR_Network.cpp is a sample patch to replace the while(!=LinkStatus) {} located at the end of the end of Ethernet.begin() function in NativeEthernet which, unpatched, can result in an endless loop situation.
 
 #include <NativeEthernetUdp.h>// Included with Teensy 
 
