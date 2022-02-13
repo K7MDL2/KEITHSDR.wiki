@@ -1,43 +1,45 @@
 
 This SDR radio is very simple to build as far as construction projects go.  Ignoring packaging here is the list of major components to get a working receiver going on the SDR_8875 build.  Other builds exist with different display screens and controllers.  The transmit portion is under development. This is a new project so components will change with continuous improvements made.
 
-Displays: 800x489 RA8875 based with capacitive touchscreen.  4.3" to as high as 10" are available, used a 4.3" so far.  From buydisplay.com manufactured by EastRising.com.
+Displays: 800x489 RA8875 or 1024x600 RA8876 based with capacitive touchscreens.  4.3" to as high as 10" are available. I have built 2 Teensy SDRs, one a 4.3" and the other a 7".  From buydisplay.com manufactured by EastRising.com.  Also found at the other usual online stores.
 
-Teensy 4.0 or 4.1 for more IO pins.
+Teensy 4.0 or 4.1 for more IO pins.  I use a 4.1.
 
 Teensy Audio backpack module for Teensy 4.X
 
-Teensy 4.X ethernet jack (future use)
+Teensy 4.X ethernet jack - optional.  I use it today for NTP clock updates and I have experimental code that dumps raw FFT data out to a PC for external processing.
 
-12V and 5V power supply
+12V and 5V power supply.  1A to 3A depending on your options installed, especially speaker amps if used.
 
-si56351A (or other versions) PLL clock module
+si5351A (or other versions) PLL clock module
 
-QRP Labs RX module at https://qrp-labs.com/receiver.html
+QRP Labs RX module at https://qrp-labs.com/receiver.html or the NT7V RX/TX board if you can snag one, they are 6 years old now.  There are other boards you can adapt as well.  Search the forum for more ideas.
 
-High PPR encoder for VFO.  using a 600ppr, 300ppr probably fine also. (ppr = pulses per revolution).  You will need a knob for this.  A 2 inch diameter spinner knob is similar to most commercial radios and can be found in several places.
+High PPR encoder for VFO.  I found 120ppr is fine.  With higher 600ppr, 360ppr encoders you end up applying scaling factor so are not using each encoder output step but they may feel smoother and allow a smaller tune rate size.  (ppr = pulses per revolution).  You will need a knob for this.  A 2 inch diameter spinner knob is similar to most commercial radios and can be found in several places.  Look at Guitar amp knobs.  Watch the encoder shaft size matches your knob of choice.  I support both mechanical and i2c connected encoders (with RGB LEDs inside).  Can use a mechanical hi PPR encoder for the VFO and daisy chain up several i2C encoder for simple wiring and novel colored lighting.
 
-Various potentiometers and encoders can be added for things like volume and feature operation.  These are not implemented yet as of 3/8/2021, using the touch screen only so far other then the VFO knob.
+Various potentiometers and encoders can be added for things like volume and feature operation.  I support one encoder to be used as a multi-function knob. You can use touch only, best on a 7" or larger screen. You can mix touch and encoders in any combination. Touch screen with only a big VFO knob on a 7" is decent.  I support up to 4 encoders total.  Extending the code for more is not difficult.  Their functions are assigned in a data table (SDR_Data.h). 
 
-10 band Preselector board for SV1AFN (optional) for improved out of band strong signal rejection performance.  This board also switches an attenuator and preamp
+10 band Preselector board for SV1AFN (optional) for improved out of band strong signal rejection performance.  This board also switches an attenuator and preamp.  You can use the QRP Labs 6 band filter board also with their LPF and BPF filters in any combination.  I do not have working code for that board yet.  As of Feb 2022 I am adding code for the very compact 5W rated i2c controlled N2ADR LPF filter board.  Mine is a spare I removed from one of my Hermes Lite 2 SDRs. You might snag a new one without a HL2 at MakerFabs.com or a used one from someone on the HL2 forum.
 
 Fixed or programmable attenuator (optional). Using a PE4302 module with 31dB total attenuation in 0.5dB steps.
 
 Preamplifier (optional). One example is a HF-150Mhz preamp called "LaNA HF".  There are many inexpensive wideband amp modules you can try.
 
-Audio amplifier.  Can use a line level connection to your PC audio input jack or direct to amplifier speakers.  Or add an inexpensive 1 to 7W mono or stereo amplifier module and a speaker(s).  No stereo effects in use yet, but likely some day.
+Audio amplifier.  Can use a line level connection to your PC audio input jack or direct to amplifier speakers.  Or add an inexpensive 1 to 7W mono or stereo amplifier module and a speaker(s).  No stereo effects in use yet, but likely someday. I found that 12V stereo modules are easier to use. The 5V amps I have used require floating speakers (+ and - leads) and suck a lot of 5V power.  The 12V 3W stereo modules I have used have common grounded speaker and power leads.
 
-As of March 30 is is a condensed list with some price estimates.  This is derived from looking at my desktop build which is a full working RX with a VFO pot and several I2C encoders for MF and other uses.
+As of March 30 2021 here is a condensed list with some price estimates.  This is derived from looking at my desktop build which is a full working RX with a VFO pot and several I2C encoders for MF and other uses.
 
-The 4.3" display (7" on the way) (capacitive touch is only a few dollars more). (Maybe $45 shipped)
-SV1AFN BPF board (about $96 shipped I think)
-LaNA HF preamp (maybe $15)
+The 4.3" RA8875 based display with capacitive touch. (Maybe $45 shipped).  More $$ for the RA8876 based 7" version. 
+
+SV1AFN BPF board (about $96 shipped I think) = optional.  Low power only!  Was meant for RX use.
+
+LaNA HF preamp (maybe $15) - optional
 
 PE4302 Digital Step Attenuator (maybe $18)
 
 RG316 SMA interconnect cables (these can add up - assume $4 to $5 each - about 7 needed)
 
-MCP 23017 I2C port Expander to drive the BPF board and save some GPIO pins. ($10 maybe).
+MCP 23017 I2C port Expander to drive a BPF board and save some GPIO pins. ($10 maybe).
 
 DuPPa I2C encoder boards (Optional but really nice for daisy chaining up to 128 knobs on I2C - maybe $9 each shipped).
 
@@ -55,7 +57,7 @@ QRP-Labs RX board )modified for 192KHz - so 2.2nf caps and no transformers insta
 
 Si5351A modules = Etherkits crystal or optional TCXO, or standard online $5 crystal 25ppm module. ($12 etherkits TCXO shipped)
 
-Optional - Si5351C module and 10Mhz OCXO - (About $50 if you can find one - W7GLF and I are making about 10 more, likely with auto switch to10Mhz and small enough to fit in a FT817.  We have 1 C version chips)
+Optional - Si5351C module and 10Mhz OCXO - (About $50 if you can find one) - As of Feb 2022 I have one of the first Si5351c boards with TCXO and features auto-switch over to a 10Mhz external reference installed into my FT-817. It is sized to fit in a FT817, FT-818, FT857 and FT897 replacing the stock TXVO board. We could only get 10 Si5351C chips last year so that may limit getting these into peoples hands until the supplies come back. It can be reprogrammed for other LO frequencies with minor work.
 
 Heat sinks and voltage regulators for 3.3 and 5VDC with filter caps (I use SMD 22uF or 47uF 25V tantalum and axial or SMD 0.01uF caps)
 
@@ -77,7 +79,7 @@ Case to put everything in ($0 to $80)
 
 3W stereo speaker amp module with onboard volume control - I put 3 JST-XH connectors on it, perfect fit. ($7)
 
-Speakers, 3W, 1 pair ($10)
+Speakers, 3W, 1 pair ($10) - 12V preferred.
 
 Ferrite beads: Large, medium and small for good measure, such as on any audio cable.  I also twist my cables. (0 up to $15)
 
@@ -85,7 +87,7 @@ SMA right angle connectors to help things fit in my small case ($5 each)
 
 SMA edge mounted connectors for RX board and optional OCXO board. ($1 to $4 each)
 
-John's 40pin to 14 pin header adapter for the RA8875 type displays ($priceless!)
+John's 40pin to 14 pin header adapter for the RA8875 and RA8876 type displays ($priceless!)
 
 
 
