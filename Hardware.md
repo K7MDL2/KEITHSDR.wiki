@@ -1,8 +1,7 @@
 
 This SDR radio is very simple to build as far as construction projects go.  Ignoring packaging here is the list of major components to get a working receiver going on the SDR_8875 build.  Other builds exist with different display screens and controllers.  The transmit portion is under development. This is a new project so components will change with continuous improvements made.
 
-Displays: 800x489 RA8875 or 1024x600 RA8876 based with capacitive touchscreens.  4.3" to as high as 10" are available. I have built 2 Teensy SDRs, one a 4.3" and the other a 7".  From buydisplay.com manufactured by EastRising.com.  Also found at the other usual online stores.
-Both of the displays I used have these options:
+Displays: 800x489 RA8875 or 1024x600 RA8876 based with capacitive touchscreens.  4.3" to as high as 10" are available. I have built 2 Teensy SDRs, one a 4.3" and the other a 7".  From buydisplay.com manufactured by EastRising.com.  Also found at the other usual online stores.  ($45 to $70).  Both of the displays I used have these options:
 * 40 pin header
 * No SD card reader
 * No option Font ROM
@@ -10,15 +9,13 @@ Both of the displays I used have these options:
 * 5V power - You can change the jumpers for any of the other options if needed.  The 5V is regulated onboard to 3.3V.  If you have enough 3.3V supply you can use that with the right jumper change.
 * Capacitive touch screen controller
 
-Teensy 4.0 or 4.1 for more IO pins.  I use a 4.1.
+Teensy 4.0 or 4.1 for more IO pins.  I use a 4.1. ($30)
 
-Teensy Audio backpack module for Teensy 4.X
+Teensy Audio backpack module for Teensy 4.X  ($30)
 
-Teensy 4.X ethernet jack - optional.  I use it today for NTP clock updates and I have experimental code that dumps raw FFT data out to a PC for external processing.
+Teensy 4.X ethernet jack - optional.  I use it today for NTP clock updates and I have experimental code that dumps raw FFT data out to a PC for external processing. ($10)
 
 12V and 5V power supply.  1A to 3A depending on your options installed, especially speaker amps if used.
-
-si5351A (or other versions) PLL clock module
 
 QRP Labs RX module at https://qrp-labs.com/receiver.html or the NT7V RX/TX board if you can snag one, they are 6 years old now.  There are other boards you can adapt as well.  Search the forum for more ideas.  The NT7V board uses a 2X LO, the QRP Labs uses 4X.  This means the PLL needs to supply 2 or 4 times the target RF frequency you want to operate on.
 
@@ -62,9 +59,10 @@ Multiple 2, 3, 4, 5 pin JST-XH and Molex locking PCB connectors and crimp pins
 
 QRP-Labs RX board )modified for 192KHz - so 2.2nf caps and no transformers installed. (maybe $20 shipped?)
 
-Si5351A modules = Etherkits crystal or optional TCXO, or standard online $5 crystal 25ppm module. ($12 etherkits TCXO shipped)
 
-Optional - Si5351C module and 10Mhz OCXO - (About $50 if you can find one) - As of Feb 2022 I have one of the first Si5351c boards with TCXO and features auto-switch over to a 10Mhz external reference installed into my FT-817. It is sized to fit in a FT817, FT-818, FT857 and FT897 replacing the stock TXVO board. We could only get 10 Si5351C chips last year so that may limit getting these into peoples hands until the supplies come back. It can be reprogrammed for other LO frequencies with minor work.
+Si5351A PLL clock modules = Etherkits crystal or optional TCXO, or standard online $5 crystal 25ppm module. You can use other PLL such as from Analog Devices but you will need to find the matching Arduino library and code the API to it.  ($12 etherkits TCXO shipped)
+
+Optional - Si5351C module and 10Mhz OCXO - (About $50 if you can find one) - As of Feb 2022 I have one of the first Si5351c boards with TCXO and features auto-switch over to a 10Mhz external reference installed into my FT-817. It is sized to fit in a FT817, FT-818, FT857 and FT897 replacing the stock TXVO board. We could only get 10 Si5351C chips last year so that may limit getting these into people's hands until the supplies come back. It can be reprogrammed for other LO frequencies with minor work.
 
 Heat sinks and voltage regulators for 3.3 and 5VDC with filter caps (I use SMD 22uF or 47uF 25V tantalum and axial or SMD 0.01uF caps)
 
@@ -94,7 +92,7 @@ SMA right angle connectors to help things fit in my small case ($5 each)
 
 SMA edge mounted connectors for RX board and optional OCXO board. ($1 to $4 each)
 
-John's 40pin to 14 pin header adapter for the RA8875 and RA8876 type displays ($priceless!)
+John's 40pin to 14 pin header adapter for the RA8875 and RA8876 type displays ($priceless!)   Most people fashion a custom cable with 2x20 pin socket housing on one end, and a 14 or larger on the other end.  If you have room you can use a standard 40 pin to 40pin cable, very common for Raspberry PI IO cables.  Then pick off the desired pins on your motherboard. SPI for the display and i2C for the touch controller run on this cable.  The SPI bus is running at 30Mhz or higher.  A long unshielded ribbon cable will be a RFI transmitter!
 
 
 
