@@ -20,7 +20,7 @@ Teensy 4.X ethernet jack - optional.  I use it today for NTP clock updates and I
 
 si5351A (or other versions) PLL clock module
 
-QRP Labs RX module at https://qrp-labs.com/receiver.html or the NT7V RX/TX board if you can snag one, they are 6 years old now.  There are other boards you can adapt as well.  Search the forum for more ideas.
+QRP Labs RX module at https://qrp-labs.com/receiver.html or the NT7V RX/TX board if you can snag one, they are 6 years old now.  There are other boards you can adapt as well.  Search the forum for more ideas.  The NT7V board uses a 2X LO, the QRP Labs uses 4X.  This means the PLL needs to supply 2 or 4 times the target RF frequency you want to operate on.
 
 High PPR encoder for VFO.  I found 120ppr is fine.  With higher 600ppr, 360ppr encoders you end up applying scaling factor so are not using each encoder output step but they may feel smoother and allow a smaller tune rate size.  (ppr = pulses per revolution).  You will need a knob for this.  A 2 inch diameter spinner knob is similar to most commercial radios and can be found in several places.  Look at Guitar amp knobs.  Watch the encoder shaft size matches your knob of choice.  I support both mechanical and i2c connected encoders (with RGB LEDs inside).  Can use a mechanical hi PPR encoder for the VFO and daisy chain up several i2C encoder for simple wiring and novel colored lighting.
 
