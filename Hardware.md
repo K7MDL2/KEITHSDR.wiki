@@ -2,6 +2,13 @@
 This SDR radio is very simple to build as far as construction projects go.  Ignoring packaging here is the list of major components to get a working receiver going on the SDR_8875 build.  Other builds exist with different display screens and controllers.  The transmit portion is under development. This is a new project so components will change with continuous improvements made.
 
 Displays: 800x489 RA8875 or 1024x600 RA8876 based with capacitive touchscreens.  4.3" to as high as 10" are available. I have built 2 Teensy SDRs, one a 4.3" and the other a 7".  From buydisplay.com manufactured by EastRising.com.  Also found at the other usual online stores.
+Both of the displays I used have these options:
+* 40 pin header
+* No SD card reader
+* No option Font ROM
+* 4-wire SPI
+* 5V power - You can change the jumpers for any of the other options if needed.  The 5V is regulated onboard to 3.3V.  If you have enough 3.3V supply you can use that with the right jumper change.
+* Capacitive touch screen controller
 
 Teensy 4.0 or 4.1 for more IO pins.  I use a 4.1.
 
