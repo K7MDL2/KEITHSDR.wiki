@@ -13,5 +13,5 @@ The spectrum portion of the code was written to be included into most any Arduin
 4.3" with RGB LED encoders mounted on I2C boards, here acting as a Panadapter for a Elecraft K3.
 ![](https://github.com/K7MDL2/KEITHSDR/blob/main/SDR_RA8875/Pictures/20210425_181802.jpg)
 
-7" display
+7" display showing 20M FT-8.  The frequency shown is not correct due to some playing around I was doing then.
 ![](https://github.com/K7MDL2/KEITHSDR/blob/main/SDR_RA8875/Pictures/20210420_172251.jpg)
