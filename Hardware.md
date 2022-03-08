@@ -1,6 +1,8 @@
 
 This SDR radio is very simple to build as far as construction projects go.  Ignoring packaging here is the list of major components to get a working receiver going on the SDR_887x build.  Other builds exist with different display screens and controllers.  The transmit portion is under development. This is a new project so components will change with continuous improvements made.
 
+A very simple Teensy 4 based 5W transceiver can be made with very few parts. Using the RS-HFIQ you can use the Teensy with audio card and display screen as a control head to process and display the audio.  A USB2 cable and Line IN and OUT audio cables go in between and you are on the air!
+
 Displays: 800x489 RA8875 or 1024x600 RA8876 based with capacitive touchscreens.  4.3" to as high as 10" are available. I have built 2 Teensy SDRs, one a 4.3" and the other a 7".  From buydisplay.com manufactured by EastRising.com.  Also found at the other usual online stores.  ($45 to $70).  Both of the displays I used have these options:
 * 40 pin header
 * No SD card reader
