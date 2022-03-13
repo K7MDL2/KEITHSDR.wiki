@@ -81,3 +81,5 @@ https://github.com/adafruit/Adafruit-MCP23017-Arduino-Library
 Place this library in your Arduino libraries folder.  Usually located in C:/users/<your username>/Documents/Arduino/libraries/
 
 #include "AudioFilterConvolution_F32.h" // distributed with SDR program files
+
+#include <SDR_RS_HFIQ.h>  // https://github.com/K7MDL2/Teensy4_USB_Host_RS-HFIQ_Library 
