@@ -57,6 +57,8 @@ Old Note (Not likely needed anymore): a small mod is made to comment out the tft
 This uses the external FT5206 touch library unlike the RA8875 where we use the built in driver.  Like the RA8875 we use internal backlight, no external backlight wire required.
 Note that several RA8875 library functions do not exist in the RA8876 lib so I recreated them in the main code (typically display.cpp). The #ifdef USE_RA8875 will enable them appropriately.
 
+#include <FT5206.h>  Used with the RA8876 library and displays  https://github.com/sumotoy/FT5206. For the RA8875 using the built-in touch driver as noted above.
+
 ** In RadioConfig.h and Spectrum_RA887x.h set #define USE_RA8875 to use RA8875 displays, comment it out for RA8876 displays
 
 #include <si5351mcu.h>        // Github https://github.com/pavelmc/Si5351mcu
