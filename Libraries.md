@@ -79,7 +79,7 @@ https://github.com/adafruit/Adafruit-MCP23017-Arduino-Library
                                             // Hardware verson 2.1, Arduino library version 1.40.
 #include <LiquidCrystal_I2C.h> // For 2x16 LCD text display, I2C connected.  common library likely already installed.
 
-#include "Spectrum_RA887x.h"   // custom spectrum library by K7MDL.  Distributed with the SDR_RA8875 files on GitHub.  
+#include "Spectrum_RA887x.h"   // custom spectrum library by K7MDL. Download from GitHub at https://github.com/K7MDL2/Spectrum_RA887x_Library     
 Place this library in your Arduino libraries folder.  Usually located in C:/users/<your username>/Documents/Arduino/libraries/
 
 #include "AudioFilterConvolution_F32.h" // distributed with SDR program files
