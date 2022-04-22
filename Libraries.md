@@ -61,9 +61,8 @@ Note that several RA8875 library functions do not exist in the RA8876 lib so I r
 
 ** In RadioConfig.h and Spectrum_RA887x.h set #define USE_RA8875 to use RA8875 displays, comment it out for RA8876 displays
 
+One of 2 PLL libraries uses depending on PLL board.  None are required if using the RS-HFIQ SDR hardware.
 #include <si5351mcu.h>        // Github https://github.com/pavelmc/Si5351mcu
-One of 2 libraries uses depending on PLL board.
-
 #include <si5351.h>            // Using this etherkits library because it supports the B and C version PLLs with external ref clock https://github.com/etherkit/Si5351Arduino
 
 #include <NativeEthernet.h>   // Included with Teensy 
@@ -84,5 +83,6 @@ Place this library in your Arduino libraries folder.  Usually located in C:/user
 
 #include "AudioFilterConvolution_F32.h" // distributed with SDR program files
 
+Only needed if you are using the RS-HFIQ SDR transceiver hardware.  It connects via the Teensy 4 USB host port.
 #include <SDR_RS_HFIQ.h>  // https://github.com/K7MDL2/Teensy4_USB_Host_RS-HFIQ_Library
 //Place this library in your Arduino libraries folder.  Usually located in C:/users/<your username>/Documents/Arduino/libraries/
