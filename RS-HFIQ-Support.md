@@ -9,3 +9,10 @@ The only hardware needed are:
 4. USB2.0 host port connector for the Teensy 4.1
 5. SGTL5000 audio card form PJRC.  
 6. Recommended: Open-source Teensy 4.1 PCB motherboard that breaks out various connections for encoders, fits on the back of a RA887x display. As of April 2022, 2 sizes have been produces, a compact one that is supported by the 2x20 pin display connector, and the larger board that bolts to the back of a 4.3" RA8875 display.  See the KeithsSDR forum for more info and how to get one (or get the files to have them made for you).
+
+No PLLs, filters boards and their related libraries are needed.
+
+You will need my Teensy RS-HFIQ USB Host port Library found at https://github.com/K7MDL2/Teensy4_USB_Host_RS-HFIQ_Library
+
+Refer to the Libraries WIKI page for the rest of the libraries needed.
+
