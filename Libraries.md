@@ -1,4 +1,4 @@
-Updated Feb 2022
+Updated May 7, 2022
 
 While each build's list of required libraries will vary over time, most are constant.  
 
@@ -59,7 +59,9 @@ Note that several RA8875 library functions do not exist in the RA8876 lib so I r
 
 #include <FT5206.h>  Used with the RA8876 library and displays  https://github.com/sumotoy/FT5206. For the RA8875 using the built-in touch driver as noted above.
 
-** In RadioConfig.h and Spectrum_RA887x.h set #define USE_RA8875 to use RA8875 displays, comment it out for RA8876 displays
+Before May 7, 2022 : ** In RadioConfig.h and Spectrum_RA887x.h set #define USE_RA8875 to use RA8875 displays, comment it out for RA8876 displays
+
+After May 7, 2022 : ** In RadioConfig.h (only) set #define USE_RA8875 to use RA8875 displays, comment it out for RA8876 displays
 
 One of 2 PLL libraries uses depending on PLL board.  None are required if using the RS-HFIQ SDR hardware.
 #include <si5351mcu.h>        // Github https://github.com/pavelmc/Si5351mcu
@@ -78,8 +80,11 @@ https://github.com/adafruit/Adafruit-MCP23017-Arduino-Library
                                             // Hardware verson 2.1, Arduino library version 1.40.
 #include <LiquidCrystal_I2C.h> // For 2x16 LCD text display, I2C connected.  common library likely already installed.
 
-#include "Spectrum_RA887x.h"   // custom spectrum library by K7MDL. Download from GitHub at https://github.com/K7MDL2/Spectrum_RA887x_Library     
-Place this library in your Arduino libraries folder.  Usually located in C:/users/<your username>/Documents/Arduino/libraries/
+Before May 7, 2022 :
+#include "Spectrum_RA887x.h"   // custom spectrum library by K7MDL. Download from GitHub at https://github.com/K7MDL2/Spectrum_RA887x_Library  
+Place this library in your Arduino libraries folder.  Usually located in C:/users/<your username>/Documents/Arduino/libraries
+
+May 7, 2022 and later.  The Spectrum_RA887x library has been merged into the project and is no longer needed.
 
 #include "AudioFilterConvolution_F32.h" // distributed with SDR program files
 
