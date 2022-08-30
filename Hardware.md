@@ -4,12 +4,13 @@ This SDR radio is very simple to build as far as construction projects go.  Igno
 A very simple Teensy 4 based 5W transceiver can be made with very few parts. The simplest solution is using the RS-HFIQ 5W SDR transceiver board with the Teensy 4 and SGTL5000 audio card, with a RA8875 or Ra8876 touchscreen. A version 2 Teensy/Audio motherboard is supported. Just add a USB2 cable, Line-In, and Line-Out audio cables between the Teensy and RS-HFIQ and you are on the air very quickly!
 
 Displays: 800x480 RA8875 or 1024x600 RA8876 with capacitive touchscreens.  4.3" to as high as 10" are available. I have built 2 Teensy SDRs, one a 4.3" and the other a 7".  From buydisplay.com manufactured by EastRising.com.  Also found at the other usual online stores.  ($45 to $70).  Both of the displays I used have these options:
-* 40 pin header
+* 40 pin header with 4 wire SPI (Listed as Pin Header Connection-4-wire SPI on Buydisplay.com Interface Option dropdown list)
 * No SD card reader
 * No option Font ROM
-* 4-wire SPI
 * 5V power - You can change the jumpers for any of the other options if needed.  The 5V is regulated onboard to 3.3V.  If you have enough 3.3V supply you can use that with the right jumper change.
-* Capacitive touch screen controller
+* Capacitive Touch Panel (touch screen controller)
+
+[Sample Link for 4.3" RA8875 800x480 SPI Touchscreen at BuyDisplay.com](https://www.buydisplay.com/spi-800x480-4-3-inch-tft-lcd-module-display-touch-panel-screen-ra8875)
 
 Teensy 4.0 or use 4.1 for more IO pins and ethernet for time sync.  The code assumes a Teensy 4.1 leveraging the extra IO pins and ethernet ($30)  
 
