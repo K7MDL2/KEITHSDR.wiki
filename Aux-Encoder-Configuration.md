@@ -18,7 +18,9 @@ The assignment for Enc2 (or EncX) must be one of the range adjustment controls. 
 5.	AFGAIN_BTN
 6.	REFLVL_BTN
 
-I think NB_BTN is also an adjustable control, as is ATT_BTN.
+NB_BTN, NR_BTN, and ATTEN_BTN are also adjustable controls that could be assigned. When the BAND menu is active, The MF knob can be used to highlight a band, then push to select (before the timeout).
+
+The attenuator variable control is only useful if you have a digital step attenuator.  I support the PE
 
 For your desired config you want to assign Enc2 to AFGAIN_BTN.
 
