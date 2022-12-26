@@ -153,5 +153,5 @@ I put the following 6 modified files (5 usb related, 1 AudioStream.h) into the r
 
 12. Enable listen on the SDR Line In record device and play it back to your speakers and see if it sounds proper.
 
-18. In usb_desc.c you can change the Headphone and Line devices wTerminal type back to Digital Audio if desired. 
+13. In usb_desc.c you can change the Headphone and Line devices wTerminal type back to Digital Audio if desired. 
  	Sometimes this is needed to get your low level edits to register correctly due to the device caching.  may also need to reboot.
