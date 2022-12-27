@@ -9,7 +9,7 @@ The CW Keyer code used AUDIO_BLOCK_SAMPLES 32 and has lots of code for on-the-fl
 Be aware that TeensyDuino supplied files are overwritten with each package update or manual install of TeensyDuino.  
 You must make these file changes each time after such and update.  The files typically do not change much but you need to check.  
 
-I put the following 7 modified files (5 usb related, 1 AudioStream.h, 1 for Arduino IDE menu) into the repository under the libraries/cores_IDE_2.0 folder. The instructions here are also contained in readme.txt
+I put the following 8 modified files (5 usb related, 1 AudioStream.h, 1 for Arduino IDE menu and 1 instructions) into the repository under the libraries/cores_IDE_2.0 folder. The instructions here are also contained in readme.txt
 
     AudioStream.h
     usb_desc.h
