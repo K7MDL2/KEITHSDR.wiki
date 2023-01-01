@@ -1,6 +1,12 @@
 Dec 26, 2022 Update using IDE 2.0.3 and TeensyDuino 1.57.2
 
-I now have the Teensy USB Audio Sample Rate running at 48KHz and get clean audio on both TX and RX. The default Teensy usb audio sample rate is 44.1KHz. We want 48KHz.
+The Teensy default audio sample rate and USB Audio rate is 44.1KHz.  
+
+I now have the Teensy USB Audio Sample Rate running at 48KHz and get clean audio on both TX and RX when I have the audio sample rate set to 48KHz.  We want 48KHz for optimal connection to WSJT-X running on a PC, otherwise 44.1K is fine.   
+
+*******
+**NOTE**: as of 1/1/2023 I have confirmed there is a link between the audio sample rate and the usb sample rate.  They **MUST** match or you get distorted USB audio.  
+*******
 
 Thanks to threads in the PJRC forum, the work of Steve KF7O, DL1YCF, and others creating a Teensy CW Keyer with low latency audio at 48KHz, I was able to get things working. It also works with the OpenAudio_Library F32 functions.  
 
@@ -25,9 +31,7 @@ I put the following 8 modified files (5 usb related, 1 AudioStream.h, 1 for Ardu
  For IDE 2.0.x go to C:\Users\Mike\AppData\Local\Arduino15\packages\teensy\hardware\avr\1.57.2\cores\teensy4
  For IDE 1.8.x go to C:\Program Files (x86)\Arduino\hardware\teensy\avr\cores\teensy4
 
-2. Edit AudioStream.h. About line 40, after the __ASSEMBLER__ #endif section, add the line 
-
- #define USB_AUDIO_48KHZ 1
+2. Step removed.
 
 3. Find the lines
 
