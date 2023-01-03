@@ -158,16 +158,16 @@ I put the following 8 modified files (5 usb related, 1 AudioStream.h, 1 for Ardu
       endpoint0_buffer[1] = 44100 >> 8;
     #endif
 
-14. Uninstall the previous Record and Playback Teensy Digital Audio device instances that were likely at 44.1KHz using the Sound Control Panel or Device Manager.
+14. See https://github.com/K7MDL2/KEITHSDR/wiki/Adding-New-USB-Type-into-the-Arduino-2.x-Tools-Menu[Adding New USB Type into the Arduino 2.x Tools Menu] to make the USB device propely appear on your PC.  Program the Teensy then unplug the Teensy USB cable. 
 
-15. Unplug the Teensy USB and reboot your Windows computer to finish the removal.
+15. Using Device Manager, enable View:Show Hidden Devices. Uninstall the greyed-out USB devices with VID 0x016C0 (look under events normally shows the VID/PID) found under several device categories: Ports (COM & LPT), Human Interface Devices, Software Devices (for MIDI), Audio Inputs and Outputs, and Universal Serial Bus Controllers.
 
-16. Plug the Teensy USB cable back in. You should now have new Teensy MIDI/Audio devices in both Playback and Record views.
+16. Plug the Teensy USB cable back in. You should now have new Teensy Devices in Audio Playback, Record views of the Sound control panel app.  You should also have new COM ports.
 
-17. Both should have an Advanced tab with 16bit 48000 Hz DVD Quality listed. Turn off any offered enhancements.
+17. Both devices under Playback and Recording should have an Advanced tab with 16bit 48000 Hz DVD Quality listed. Turn off any offered enhancements.
 
-18. Rename each device from to something you prefer.  I like "SDR Audio RX Input" and SDR Audio TX Output" to help identify these easier. Change the icon if you like.
+18. Rename each device to something you prefer.  I like 'Teensy SDR Audio USB Line In' and 'Teensy SDR USB Audio Line Out' to help identify these devices in application menus like WSJT-X easier. Change the icon if you like. I like the RCA plugs to imply these are line level devices.
 
-19. Enable listen on the SDR Line In record device and play it back to your speakers and see if it sounds proper.
+19. Enable listen on the 'Teensy SDR Audio Line In' record device and play it back on your speakers and see if it sounds proper, no distortion.
 
-20. In usb_desc.c you can change the Headphone and Line devices wTerminal type back to Digital Audio if desired. Sometimes this is needed to get your low level edits to register correctly due to the device caching.  may also need to reboot.
+20. In usb_desc.c you can change the Headphone and Line devices wTerminaltype back to Digital Audio if desired. Sometimes this is needed to get your low level edits to register correctly due to the device caching. May also need to reboot.  I found that uninstalling all the VID=0x16C0 related devices per Step 15 above was sufficient.
