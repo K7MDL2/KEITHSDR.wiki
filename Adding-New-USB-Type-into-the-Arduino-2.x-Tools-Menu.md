@@ -1,5 +1,7 @@
 I use this procedure to add a Custom USB type for the Teensy to enable 2 Serial ports plus Audio to the Arduino 2.0 IDE.  This enables debug on Serial and the optional CAT interface on USBSerial1.
 
+Be sure to see [48KHz AUSB Audio Wiki Page](https://github.com/K7MDL2/KEITHSDR/wiki/48KHz-USB-Audio) for the 48Khz audio related changes.  This procedure is focused on adding the device properly to the PC. with one small exception, the audio sample rate changes are located in other files.
+
 > Note: I supply several patched library files in my SDR_RA8875\libraries folder. As of Jan 3rd, these files are patched for the TeensyDuino 1.57.2.  There is no guarantee that future or past lib files are the same so instruction are provided here to attempt to patch the version you have in case they have changed.
 
 > Note: This is for Arduino 2.0.  It did, and should still, work on 1.8.19.  For troubleshooting reasons, I have deleted all Arduino pre-IDE 2.0 installs and tools so this is focused on 2.0.  I used 2.0.3 when this was first written Jan 3, 2023.
