@@ -1,4 +1,4 @@
-Dec 26, 2022 Update using IDE 2.0.3 and TeensyDuino 1.57.2
+Jan 3, 2023 Update using IDE 2.0.3 and TeensyDuino 1.57.2 and 0.58.3 (aka 1.58 beta 3).  Be sure to review https://github.com/K7MDL2/KEITHSDR/wiki/Adding-New-USB-Type-into-the-Arduino-2.x-Tools-Menu[Adding New USB Type into the Arduino 2.x Tools Menu] to make this available on your PC.
 
 The Teensy default audio sample rate and USB Audio rate is 44.1KHz.  
 
