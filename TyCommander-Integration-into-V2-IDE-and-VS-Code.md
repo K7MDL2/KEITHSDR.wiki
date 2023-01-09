@@ -32,11 +32,13 @@ An additional note.   The path to the .HEX (or .ELF) file to uploads is passed t
 
 Right now that is only passing the IDE's build path, not VS Code's build path. For VS Code I have a build folder configured for caching builds.  The IDE creates a GUID named folder.
 
-The above mods allow both VS Code and Arduini ODE 2 to open TyCommander and upload firmware.  They both let you choose the teensy CPU target.  But only the IDE build is actually uploaded. The {build.path} needs to be reset by VS code build scripts to use its output folder vs the IDE folder.
+The above mods allow both VS Code and Arduino IDE 2 to open TyCommander and upload firmware.  They both let you choose the teensy CPU target.  But only the IDE build is actually uploaded. The {build.path} needs to be reset by VS code build scripts to use its output folder vs the IDE folder.
 
 Until that is figured out the workaround is to open the TyCommander Actions menu to load new firmware and point it to your VS Code build folder.  This only needs to be done once per sketch if you only use VS Code, or after each use of the IDE to build since it resets the path back to it's GUID folder.
 
 I will be looking into how to programmatically set the build.path in a VS code script, maybe someone has already sorted it out.
+
+For VS Code you need to manually set the COM port in the lower right status bar pointing to your Teensy HID com port. The extra com ports are not HID and will be slower to operate.  You can see which com port in the right one by looking in the IDE ports menu for the COM port listed under Teensy subsection.
 
 I like to see more build info so have the IDE preferences set to enable that.  I do not know how to do that for the VS Code output window yet.  You get compiler errors shown, but not linker errors like you can see in the IDE output window.  As a result, I have a small IDE window open and use it only for compiling and watching the output messages, I do all editing in VS code and leverage the Intellisense problems report before compiling and use all the Github extensions.
 
