@@ -3,7 +3,6 @@ TyCommander is found at [Koromix/tytools: Collection of tools to manage Teensy b
 I have used this tool for over a year and it much better than the built-in serial monitor.  Plus, you have buttons to reset and reprogram.  
 
 Found this info how to integrate TyCommanderC.exe to manage Multiple Teensy CPUs at once, and multiple serial ports per CPU.  
-[TyCommander and Arduino IDE 2.0 Integration](http://tycommander%20and%20arduino%20ide%202.0%20integration/)
 
 This is my platform.txt file after modification.  I commented out the 4 Teensyloader related lines above my new TyCommander lines.
 
