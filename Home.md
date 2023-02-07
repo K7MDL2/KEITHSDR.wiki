@@ -24,14 +24,14 @@ The Libraries used for each build will vary over time. Most are common to all bu
 7" display chassis under construction.   x4 Zoom (Using 1024IQ FFT). Set to 48KHz Sample Rate.
 ![](https://github.com/K7MDL2/KEITHSDR/blob/main/SDR_RA8875/Pictures/7inch%20with%20x4%20Zoom.jpg)
 
-![V2.1 Teensy 7" SDR Motherboard Assembled](https://github.com/K7MDL2/KEITHSDR/blob/main/SDR_RA8875/Pictures/Teensy%20SDR%20V2.1%20PCB%20-%20assembled.jpg)
+(December 26, 2022) Teensy SDR motherboard V2.1 mounts both 7" and 4.3" displays.   A V2.1 4.3" size is available also for ordering.  See the hardware folder.  Also at [EasyEDA Online](https://easyeda.com/editor#id=76879c79c1cc4a02b704f0790957323f|90af723836d3485387a45196a5d3afe6|7c2da8ed119d4870af998266fdcdcfea|) 
+![](https://github.com/K7MDL2/KEITHSDR/blob/main/SDR_RA8875/Hardware/7inch%20Motherboard%20PCB/K7MDL%20Teensy%204.1%20SDR%20Motherboard%20for%207in%20and%204.3in%20RA8876-RA8875%20Displays.jpg)
 
-![V2.2 Teensy 7" SDR Motherboard Assembled (Jan 2023)](https://github.com/K7MDL2/KEITHSDR/blob/main/SDR_RA8875/Pictures/Teensy%20SDR%20V2.2%20Motherboard%20-%20Feb%202023.jpg)
+![V2.1 Teensy 7" SDR Motherboard Assembled](https://github.com/K7MDL2/KEITHSDR/blob/main/SDR_RA8875/Pictures/Teensy%20SDR%20V2.1%20PCB%20-%20assembled.jpg)
 
 Jan 2023: there is a V2.2 4-layer version with extra jacks for power and selectable 3.3V source (internal vs external), other smaller changes. Performs the same as the V2.1.
 
-(December 26, 2022) Teensy SDR motherboard V2.1 mounts both 7" and 4.3" displays.   A V2.1 4.3" size is available also for ordering.  See the hardware folder.  Also at [EasyEDA Online](https://easyeda.com/editor#id=76879c79c1cc4a02b704f0790957323f|90af723836d3485387a45196a5d3afe6|7c2da8ed119d4870af998266fdcdcfea|) 
-![](https://github.com/K7MDL2/KEITHSDR/blob/main/SDR_RA8875/Hardware/7inch%20Motherboard%20PCB/K7MDL%20Teensy%204.1%20SDR%20Motherboard%20for%207in%20and%204.3in%20RA8876-RA8875%20Displays.jpg)
+![V2.2 Teensy 7" SDR Motherboard Assembled (Jan 2023)](https://github.com/K7MDL2/KEITHSDR/blob/main/SDR_RA8875/Pictures/Teensy%20SDR%20V2.2%20Motherboard%20-%20Feb%202023.jpg)
 
 ### Spectrum Display Module Notes:
 
