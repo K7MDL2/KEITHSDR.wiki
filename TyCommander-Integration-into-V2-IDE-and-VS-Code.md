@@ -43,5 +43,10 @@ I like to see more build info so have the IDE preferences set to enable that.  I
 
 Eventually VS Code Arduino extension will be updated to support IDE 2, we are on the bleeding edge here.
 
+Another key piece to get VS Code to complie with Arduino V2
+
+    Configured the Arduino:Path in Settings 
+    D:\ArduinoIDE\Arduino IDE\resources\app\node_modules\arduino-ide-extension\build\
+    then check the use Arduino CLI box.
 
 - Mike
