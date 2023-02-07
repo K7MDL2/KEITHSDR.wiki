@@ -2,6 +2,12 @@ Using Visual Studio Code is a very big improvement over the default Arduino IDE.
 
 VS Code with the Arduino extension uses the command line access to the supplied compiler and Arduino environment the same way the Arduino IDE does.  This means it knows nothing about the Teensy CPU models since TeensyDuino plugs into Arduino IDE, not VSS Code to bridge the IDE to the Teensy hardware specifics.
 
+Feb 2023 Update: With VS Code 1.75.0 and Arduino IDE V2.0.3
+I configured the Arduino: Path and enabled Use Arduino CLI as before.  But now it opened TyCommander automatically, first asking which Teensy serial port I wanted.  With Verbos output and Terminal enabled, I have not seen a need to use the Arduino V2 IDE now.  There are still some things for IDE V2 to fix in VS Code, but none that stop me from using it today.  The Path to the CLI is obscure:  Use this path
+    
+    Arduino:Path (in VS Code Settings)
+    D:\ArduinoIDE\Arduino IDE\resources\app\node_modules\arduino-ide-extension\build\
+
 December 2022 Update: With Arduino IDE v2 I no longer need Visual Teensy.  TeensyDuino (1.57 and 1.58 or listed as 0.58.x while in beta in the package manager) is now a supported board package in IDE V2 and is picked up by VS Code Board Manager also. VS Code does not fully support IDE V2 yet (as of Jan 2023) but using the Arduino CLI option I have got it working to compile.  The serial terminal works and so does the output.  YO Ucan turn on verbose output to see how things are building, otherwise it stays dark unless there is an error or completion event.  If you get Intellisense errors on libraries the usual answer is to add the path to that lib into the Include File path list in settings. I use TyCommander which helps. I configure an output folder so the build can be cached.  IDE V2 uses a GUID named folder.  You need to tell TyCommander where to find your output (build) folder.  I have a write on this in the KeithsSDR forum, probably in my WIKI as well.  You will also find how to setup DualSerial+Audio at 48Khz as a custom USB device and how to setup 48Khz USB audio in the Wiki Pages here.
 
 Arduino IDE V1.8.19:
