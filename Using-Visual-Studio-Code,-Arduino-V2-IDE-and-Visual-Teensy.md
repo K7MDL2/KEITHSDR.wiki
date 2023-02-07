@@ -1,12 +1,38 @@
-Using Visual Studio Code is a very big improvement over the default Arduino IDE.  SO many features to make coding more productive and enjoyable.  Will list them some other time. 
+Using Visual Studio Code is a very big improvement over the default Arduino IDE.   So many features to make coding more productive and enjoyable.  Will list them some other time. 
 
-VS Code with the Arduino extension uses the command line access to the supplied compiler and Arduino environment the same way the Arduino IDE does.  This means it knows nothing about the Teensy CPU models since TeensyDuino plugs into Arduino IDE, not VSS Code to bridge the IDE to the Teensy hardware specifics.
+VS Code with the Arduino extensions and C/C++ extensions use the command line access to the supplied Arduino compiler and Arduino environment the same way the Arduino IDE does.  This means it knows nothing about the Teensy CPU models since TeensyDuino plugs into Arduino IDE, not VSS Code, to bridge the IDE to the Teensy hardware specifics.
 
 Feb 2023 Update: With VS Code 1.75.0 and Arduino IDE V2.0.3
-I configured the Arduino: Path and enabled Use Arduino CLI as before.  But now it opened TyCommander automatically, first asking which Teensy serial port I wanted.  With Verbos output and Terminal enabled, I have not seen a need to use the Arduino V2 IDE now.  There are still some things for IDE V2 to fix in VS Code, but none that stop me from using it today.  The Path to the CLI is obscure:  Use this path
+
+    As of today Feb 7, 2023 I updated VS Code and running this tool versions.
+    VS Code 1.75.0
+    TyCommander 0.9.8
+    Arduino IDE V2.0.3
+    TeensyDuino 0.58.3 (0.58.3 while beta in boards manager, in real life it is 1.58.3).
+
+I configured the Arduino:Path and enabled Use_Arduino_CLI as before.  On Compile, it opens TyCommander automatically, asking which Teensy serial port I wanted, the proceeds to upload the new hex file.  With Verbose output and Terminal enabled, I have not seen a need to use the Arduino V2 IDE now.  There are still some things related to IDE V2 to fix in VS Code extensions and in the TeensyDuino support for IDEv2, but none that stop me from using it today.  The Path to the CLI is obscure:  Use this path
     
     Arduino:Path (in VS Code Settings)
     D:\ArduinoIDE\Arduino IDE\resources\app\node_modules\arduino-ide-extension\build\
+
+Further config: I edited the TeensyDuino supplied platform.txt file to this:
+
+Commented out the Teensy tools and added the new lines for TyCommander and pointed it to my designated build path.  On complie you wil be promted for which Teensy port to use.
+
+     File is located at %AppData%\Local\Arduino15\packages\teensy\hardware\avr\0.58.3
+    # Arduino Boards Manager - original TeensyLoader lines, commented out for TyCommander below
+    #tools.teensyloader.cmd.path={runtime.tools.teensy-tools.path}
+    #tools.teensyloader.upload.params.quiet=
+    #tools.teensyloader.upload.params.verbose=-verbose
+    #tools.teensyloader.upload.pattern="{cmd.path}/teensy_post_compile" "-file={build.project_name}" "-path={build.path}" "-tools={cmd.path}" "-board={build.board}" -reboot "-port={serial.port}" "-portlabel={serial.port.label}" "-portprotocol={serial.port.protocol}"
+
+    # TyCommander alternative to TeensyLoader
+    tools.teensyloader.cmd.path=D:\Program Files\TyTools\TyCommanderC.exe
+    tools.teensyloader.upload.pattern="{cmd.path}" upload --autostart --wait --delegate "{build.path}/{build.project_name}.hex"
+
+The last part is the folder I told VS Code to output build files so they are cached. Your path may be different or not exist yet.  This path is in the arduino.json file as I recall.
+
+I enable verbose output to watch what goes on, and the Serial terminal works.
 
 December 2022 Update: With Arduino IDE v2 I no longer need Visual Teensy.  TeensyDuino (1.57 and 1.58 or listed as 0.58.x while in beta in the package manager) is now a supported board package in IDE V2 and is picked up by VS Code Board Manager also. VS Code does not fully support IDE V2 yet (as of Jan 2023) but using the Arduino CLI option I have got it working to compile.  The serial terminal works and so does the output.  YO Ucan turn on verbose output to see how things are building, otherwise it stays dark unless there is an error or completion event.  If you get Intellisense errors on libraries the usual answer is to add the path to that lib into the Include File path list in settings. I use TyCommander which helps. I configure an output folder so the build can be cached.  IDE V2 uses a GUID named folder.  You need to tell TyCommander where to find your output (build) folder.  I have a write on this in the KeithsSDR forum, probably in my WIKI as well.  You will also find how to setup DualSerial+Audio at 48Khz as a custom USB device and how to setup 48Khz USB audio in the Wiki Pages here.
 
