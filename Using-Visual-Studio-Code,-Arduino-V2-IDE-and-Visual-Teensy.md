@@ -34,6 +34,8 @@ The last part is the folder I told VS Code to output build files so they are cac
 
 I enable verbose output to watch what goes on, and the Serial terminal works.
 
+Some of this is duplicated at this page https://github.com/K7MDL2/KEITHSDR/wiki/TyCommander-Integration-into-V2-IDE-and-VS-Code
+
 December 2022 Update: With Arduino IDE v2 I no longer need Visual Teensy.  TeensyDuino (1.57 and 1.58 or listed as 0.58.x while in beta in the package manager) is now a supported board package in IDE V2 and is picked up by VS Code Board Manager also. VS Code does not fully support IDE V2 yet (as of Jan 2023) but using the Arduino CLI option I have got it working to compile.  The serial terminal works and so does the output.  YO Ucan turn on verbose output to see how things are building, otherwise it stays dark unless there is an error or completion event.  If you get Intellisense errors on libraries the usual answer is to add the path to that lib into the Include File path list in settings. I use TyCommander which helps. I configure an output folder so the build can be cached.  IDE V2 uses a GUID named folder.  You need to tell TyCommander where to find your output (build) folder.  I have a write on this in the KeithsSDR forum, probably in my WIKI as well.  You will also find how to setup DualSerial+Audio at 48Khz as a custom USB device and how to setup 48Khz USB audio in the Wiki Pages here.
 
 Arduino IDE V1.8.19:
