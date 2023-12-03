@@ -29,7 +29,7 @@ The Libraries used for each build will vary over time. Most are common to all bu
 
 ![V2.1 Teensy 7" SDR Motherboard Assembled](https://github.com/K7MDL2/KEITHSDR/blob/main/SDR_RA8875/Pictures/Teensy%20SDR%20V2.1%20PCB%20-%20assembled.jpg)
 
-Jan 2023: there is a V2.2 4-layer version with extra jacks for power and selectable 3.3V source (internal vs external), other smaller changes. Performs the same as the V2.1.
+Jan 2023: there is a V2.2 4-layer version with extra jacks for power and selectable 3.3V source (internal vs external), other smaller changes. Performs the same as the V2.1.  Note the added ADAFruit LTC4311 I2C current driver on the lower left corner.  It is stuck on with double sticky tape and uses the proto area pads to wire several connectors in parallel to connect to extra I2C device and encoders. This helps with longer I2C bus wire lengths to reach my i2c encoders, PLL, SV1AFN BPF board's 16 port expander (MCP23017 module).   I2C can only rive a short length of wire without errors.
 
 ![V2.2 Teensy 7" SDR Motherboard Assembled (Jan 2023)](https://github.com/K7MDL2/KEITHSDR/blob/main/SDR_RA8875/Pictures/Teensy%20SDR%20V2.2%20Motherboard%20-%20Feb%202023.jpg)
 
