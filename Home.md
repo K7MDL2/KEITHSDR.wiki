@@ -4,9 +4,9 @@ Be sure to see the Groups.io Wiki and forum messages for the full meal deal.
 
 See details on specific Build Notes on the other pages as well as the individual README page for each.
 
-The Libraries used for each build will vary over time. Most are common to all builds here though so are listed in a Library page.
+The libraries used for each build will vary over time. Most are common to all builds here though so are listed in a Library page.
 
-4.3" with I2C encoders packaged in a Hammond 1455N series case with a RS-HFIQ 5W SDR transceiver board
+4.3" with I2C encoders packaged in a Hammond 1455N series case with a RS-HFIQ 5W SDR transceiver board.
 ![](https://github.com/K7MDL2/KEITHSDR/blob/main/SDR_RA8875/Pictures/Teensy%20SDR%20in%20Hammond%20Case.jpg)
 
 4.3" with RGB LED encoders mounted on I2C boards, here acting as a Panadapter for a Elecraft K3.
@@ -23,6 +23,9 @@ The Libraries used for each build will vary over time. Most are common to all bu
 
 7" display chassis under construction.   x4 Zoom (Using 1024IQ FFT). Set to 48KHz Sample Rate.
 ![](https://github.com/K7MDL2/KEITHSDR/blob/main/SDR_RA8875/Pictures/7inch%20with%20x4%20Zoom.jpg)
+
+7" display chassis completed with internal Si5351C PLL module using external 10Mhz reference, 2 speakers, 3W stereo audio amp, SV1AFN 10-band BPF board, MCP23017 16 port I2C port expander, 5V DC-DC converter and NT7V QSD/QSE RF board mounted on a bare PCB for the chassis floor.
+![](https://github.com/K7MDL2/KEITHSDR/blob/main/SDR_RA8875/Pictures/20231203_114901.jpg)
 
 (December 26, 2022) Teensy SDR motherboard V2.1 mounts both 7" and 4.3" displays.   A V2.1 4.3" size is available also for ordering.  See the hardware folder.  Also at [EasyEDA Online](https://easyeda.com/editor#id=76879c79c1cc4a02b704f0790957323f|90af723836d3485387a45196a5d3afe6|7c2da8ed119d4870af998266fdcdcfea|) 
 ![](https://github.com/K7MDL2/KEITHSDR/blob/main/SDR_RA8875/Hardware/7inch%20Motherboard%20PCB/K7MDL%20Teensy%204.1%20SDR%20Motherboard%20for%207in%20and%204.3in%20RA8876-RA8875%20Displays.jpg)
