@@ -4,7 +4,7 @@ Updated 29 Jan 2024 to include more about the RadioConfig related configs.
 
 There is an optional Main VFO encoder then optional auxiliary encoders and switches. Currently I support 6 i2c or GPIO connected (i.e. mechanical) aux encoders labeled Enc1-6 and up to 6 momentary switches.  You can have any mix.
 
-RadioConfig.h is used to enable the enable and assign encoder hardware to "slots" currently 0 through 12 in a table located in SDR_Data.h.  More on that below.
+RadioConfig.h is used to enable the enable and assign encoder hardware to "slots" currently 0 through 11 in a table located in SDR_Data.h.  More on that below.
 
 In SDR_Data.h there are currently 3 sample profiles in user_settings table.  Most people will use either the first or 2nd profile (aka row).  Initial values for many functions such as AFGain are set here.  After initial bootup, if you have a SD card, the current control values are saved and restored on reboot and power up. Most band and user specific values are saved at band change.  Today (Jan 2024) only a few items are saved when changed. This is planned to be improved later.  
 
@@ -20,7 +20,7 @@ Setting #define PANADAPTER or USE_ENET_PROFILE will select profiles 0 or 2.
 
 In RadioConfig.h there are some defines to enable the use of encoders.
     
-    //#define I2C_ENCODERS      // I2C connected encoders. Here we are using the RGB LED version from
+    #define I2C_ENCODERS      // I2C connected encoders. Here we are using the RGB LED version from
                             // GitHub https://github.com/Fattoresaimon/ArduinoDuPPaLib
                             // Hardware version 2.1, Arduino library version 1.40.
     //#define GPIO_ENCODERS     // Use regular (non-I2C) GPIO connected encoders.  If this is defined and there are no encoders connected,
@@ -29,23 +29,23 @@ In RadioConfig.h there are some defines to enable the use of encoders.
         #define I2C_ENCODERS    
     #endif // GPIO_ENCODERS
 
-Uncomment I2C_ENCODERS for Duppa i2c connected encoders, RGB or non-RGB.  If using mechanical encoder (up to 2 max) uncomment both I2C_ENCODERS and GPIO_ENCODERS.
+Uncomment I2C_ENCODERS for Duppa i2c connected encoders, RGB or non-RGB.  If using mechanical encoder (up to 2 max) uncomment both I2C_ENCODERS and GPIO_ENCODERS.   For this example I will enable Main VFO (always enabled), 4x i2c encoders with push switches, and 3x momentary switches.
 
-Further in RadioConfig.h you enable the mechanical and optical encoders of any assign them to a slot number.  Later in SDR_DATA.h you assign roles to slots.
+Further in RadioConfig.h you enable the mechanical and optical encoders of any assign them to a ID number.  Later in SDR_DATA.h you assign roles to IDs.
 
 The code bit below is in SDR_DATA.h.  This is where you enable encoders.
 
 
-    // Assign 0 to disable, assign a unique number to identify and match the table ID field. 
+    // Assign 0 to disable, assign a unique number to identify and match the table **ID** field (not slot #). 
     // Coordinate this assignment with any i2c encoders
-    // VFO Enable is slot 0 by convention, value is ignored.
-    #define GPIO_VFO_ENABLE         1     // VFO encoder always enabled.  Normally set to 1 for Touch tuning (via drag) to work in case there are no encoders.
+    // Main VFO Enable will end up in slot 0 by convention, this value is ignored.  Setting it to non-zero value anyway.
+    #define GPIO_VFO_ENABLE             1     // VFO encoder always enabled.  Normally set to ID= 1 for Touch tuning (via drag) to work in case there are no encoders.
     #ifdef GPIO_ENCODERS
-        #define GPIO_ENC2_ENABLE       1     // Aux GPIO encoder, 0 disables, >0 enables, make unique to place into table row
-        #define GPIO_ENC3_ENABLE       0     // Aux GPIO encoder, 0 disables, >0 enables, make unique to place into table row
+        #define GPIO_ENC2_ENABLE        1     // Aux GPIO encoder, 0 disables, >0 enables, make unique to place into table row
+        #define GPIO_ENC3_ENABLE        0     // Aux GPIO encoder, 0 disables, >0 enables, make unique to place into table row
     #else
-        #define GPIO_ENC2_ENABLE       0     // Aux GPIO encoder, 0 disables, >0 enables, make unique to place into table row
-        #define GPIO_ENC3_ENABLE       0     // Aux GPIO encoder, 0 disables, >0 enables, make unique to place into table row
+        #define GPIO_ENC2_ENABLE        0     // Aux GPIO encoder, 0 disables, >0 enables, make unique to place into table row
+        #define GPIO_ENC3_ENABLE        0     // Aux GPIO encoder, 0 disables, >0 enables, make unique to place into table row
     #endif
         #define GPIO_SW1_ENABLE         6     // GPIO switch, 0 disables, >0 enables, make unique to pla
         #define GPIO_SW2_ENABLE         7     // GPIO switch, 0 disables, >0 enables, make unique to place into table row
@@ -53,14 +53,14 @@ The code bit below is in SDR_DATA.h.  This is where you enable encoders.
         #define GPIO_SW4_ENABLE         0     // GPIO switch, 0 disables, >0 enables, make unique to place into table row
         #define GPIO_SW5_ENABLE         0     // GPIO switch, 0 disables, >0 enables, make unique to place into table row
         #define GPIO_SW6_ENABLE         0     // GPIO switch, 0 disables, >0 enables, make unique to place into table row
-        #define GPIO_ANT_ENABLE         1     // GPIO Output, 0 disables, any value > 0 enables
+  
 
         // I2C connected encoders use this this pin to signal interrupts
-        // Knob assignments are the user_settings database 
+        // Knob assignments are set in the encoder_list structure table
         // While there are up to 6 i2c encoders possible, the encoder table and support functions
         //   only know about 7 encoders, the 1st is always the gpio VFO.
         //   If any GPIO aux encoders are defined, the total must be <=7  (6 aux plus 1 VFO) so some will be disabled
-        #define I2C_ENC1_ENABLE         2    // 0 is Disabled, > 0 to activate - set value to row number in Encoder_List table
+        #define I2C_ENC1_ENABLE         2    // 0 is Disabled, > 0 to activate - set value to ID number in Encoder_List table
         #define I2C_ENC2_ENABLE         3
         #define I2C_ENC3_ENABLE         4    
         #define I2C_ENC4_ENABLE         5    // 0 is disabled
@@ -97,8 +97,8 @@ Below is an example of the code in SDR_DATA.h where you assign roles to slots.  
     // enabled == 1, disabled == 0
     // 1 row for each encoder slot
     // Only 1 row should have the default MF ENC type assignment MFTUNE except for VFO which can also have, or only have, MFTUNE (or any other).  (any non-zero value is YES, 0 is no)
-    // Encoder events start looking at row 1 after defining the Main VFO in row 0.
-    // The 1st row (row #0) is dedicated to the main VFO and is mostly a dummy row.  The rest of the rows are for the aux encoders and their associated switches
+    // Encoder events start looking at ID=1 after defining the Main VFO as ID=0 by convention.
+    // The 1st row (row #0) is dedicated to the main VFO (ID=0) and is mostly a dummy row.  The rest of the rows are for the aux encoders and their associated switches.  IDs can be assigned to any row other than row 0. The program matches assignments to hardware.
     // The last 4 fields are the encoder shaft primary, alternate controls, and the tap and press control assignments
     struct EncoderList encoder_list[NUM_AUX_ENCODERS] {
     //type          id    enabled            def_MF   enca         a_active    encb            enc1_tap         enc1_press
@@ -116,7 +116,9 @@ Below is an example of the code in SDR_DATA.h where you assign roles to slots.  
         {GPIO_SW,   11,   NONE,              NONE,    NONE,        ON,         NONE,           NONE,            NONE}        // enc slot 11
     };
 
-In the Config example above, GPIO_ENC2 is enabled at slot 1.  Column enca assigns the Multifunction Encoder (MF knob) role to MFTUNE and a_active column value = ON makes enca the active role for that encoder.  Encoders can have 1 or 2 roles. The 2nd role is assigned in the encb column.
+In the Config example above, GPIO_ENC2 (other would be GPIO_ENC3) is defined at slot 1.  In this example there are no GPIO aux encoder defined so this row will be ignored.  Also note the ID numbers happen to be chosen to match the ID numbers to make things easier but ID numbers may be in any order as long as they are unique.  ID numbers do not have to be contiguous, just need to match up through all the config linkages. Above row 1 (ID 0) is ignored since GPIO_ENC2 is not enabled, and rows 9-11 (IDs set to 9-11), set to GPIO_SW3 thru SW5, are not enabled.
+
+Column "enca" assigns the Multifunction Encoder (MF knob) role to MFTUNE and "a_active" column value = ON makes "enca" the active role for that encoder.  Encoders can have 1 or 2 roles. The 2nd role is assigned in the "encb" column.
 All switches (encoder push switch or momentary type panel switches) have 2 actions possible, a tap and a press.  A tap is a quick press, the press is a long tap.  If the encoder has a push switch, then the role is assigned here for tap and press actions.
 
 Note all role names (or function names if you like), except for MFTUNE, are in the format of "xxxxx_BTN".  This comes from the touchscreen button naming convention in the code.  Everything is a button.  Some are complex and have a ON/OFF state in addition to a variable (like NoiseBlanker), others are just ON/OFF.
