@@ -116,7 +116,8 @@ Below is an example of the code in SDR_DATA.h where you assign roles to slots.  
         {GPIO_SW,   11,   NONE,              NONE,    NONE,        ON,         NONE,           NONE,            NONE}        // enc slot 11
     };
 
-In the Config example above, GPIO_ENC2 (other would be GPIO_ENC3) is defined at slot 1.  In this example there are no GPIO aux encoder defined so this row will be ignored.  Also note the ID numbers happen to be chosen to match the ID numbers to make things easier but ID numbers may be in any order as long as they are unique.  ID numbers do not have to be contiguous, just need to match up through all the config linkages. Above row 1 (ID 0) is ignored since GPIO_ENC2 is not enabled, and rows 9-11 (IDs set to 9-11), set to GPIO_SW3 thru SW5, are not enabled.
+In the Config example above, GPIO_ENC2 (via the GPIO_ENC_ENABLE variable, other would be GPIO_ENC3_ENABLE) is defined at slot 1.  Since there are no GPIO aux encoders defined in this example, this row will be ignored (GPIO_ENC2_ENABLED == 0).  Also note the ID numbers happen to be chosen to match the slot numbers to make things easier but ID numbers may be in any order as long as they are unique.  ID numbers do not have to be contiguous, just need to match up through all the config linkages. Rows (slots) 9-11 (with IDs set to 9-11), set to GPIO_SW3 thru GPIO_SW5, are not enabled so the rows will be ignored, and roles are assigned to "NONE" here.
+
 
 Column "enca" assigns the Multifunction Encoder (MF knob) role to MFTUNE and "a_active" column value = ON makes "enca" the active role for that encoder.  Encoders can have 1 or 2 roles. The 2nd role is assigned in the "encb" column.
 All switches (encoder push switch or momentary type panel switches) have 2 actions possible, a tap and a press.  A tap is a quick press, the press is a long tap.  If the encoder has a push switch, then the role is assigned here for tap and press actions.
