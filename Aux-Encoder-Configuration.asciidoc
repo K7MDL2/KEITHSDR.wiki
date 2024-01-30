@@ -4,7 +4,7 @@ Updated 29 Jan 2024 to include more about the RadioConfig related configs.
 
 There is an optional Main VFO encoder then optional auxiliary encoders, currently I support 6 i2c or direct connected (i.e. mechanical) aux encoders labeled Enc1-6.  Can be any mix.
 
-RadioConfig.h is used to enable the enable and assign encoder hardware to "slots" currently 0 through 11 in a table located in SDR_Data.h.  More on that below.
+RadioConfig.h is used to enable the enable and assign encoder hardware to "slots" currently 0 through 12 in a table located in SDR_Data.h.  More on that below.
 
 In SDR_Data.h there are currently 3 sample profiles in user_settings table.  Most people will use either the first or 2nd profile (aka row).  Initial values for many functions such as AFGain are set here.  After initial bootup, if you have a SD card, the current control values are saved and restored on reboot and power up. Most band and user specific values are saved at band change.  Today (Jan 2024) only a few items are saved when changed. This is planned to be improved later.  
 
