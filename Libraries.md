@@ -1,8 +1,15 @@
-Updated May 7, 2022
+Updated April 20, 2024
 
 While each build's list of required libraries will vary over time, most are constant.  
 
 Here is a list of the required libraries and where to find them current as of the SDR_8875 build on Mar 8, 2021.  Some of these come with the TeensyDuino install so are already present in the hardware/teensy library folder
+
+Here is my end of the compile log (Output Windows in the IDE) for a successful compile for the 7" RA8876 display configuration.  Not the summarized list of libraries used.   At the start of compile it hunts for all libraries and list aletrfnate ones faound as well.  Make sure the right one is used.  You could have different libraries with the same name, or different versions scattered on your disk.
+
+![image](https://github.com/K7MDL2/KEITHSDR/assets/64443004/51785238-88ca-4a00-a526-a96cabdc0d3c)
+
+
+The source files will look like this:
 
 #include <Arduino.h>            // included with Arduino
 
